@@ -160,7 +160,10 @@ public class Message {
     return getData();
   }
 
-  /** Sub-agent routing from {@code thread_message_sent}/{@code received} metadata. */
+  /**
+   * Sub-agent and Advisor routing from {@code thread_message_sent}/{@code received} metadata
+   * (including {@code advisor_call_id} and {@code result_event_id} when present).
+   */
   public Map<String, Object> getThreadMessageRouting() {
     if (!"thread_message_sent".equals(type) && !"thread_message_received".equals(type)) {
       return null;
@@ -170,7 +173,8 @@ public class Message {
     for (String key :
         new String[] {
           "to_session_thread_id", "to_agent_name",
-          "from_session_thread_id", "from_agent_name"
+          "from_session_thread_id", "from_agent_name",
+          "advisor_call_id", "result_event_id"
         }) {
       if (metadata.containsKey(key)) routing.put(key, metadata.get(key));
     }

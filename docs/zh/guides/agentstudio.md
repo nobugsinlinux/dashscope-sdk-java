@@ -141,8 +141,14 @@ future。列表项包含完整脚本和输入约束。归档不改变发布状�
 
 创建或更新 Agent 时，`multiagent.workflows` 控制内联创建权限（`inline_agents` 和
 `predefined_agents`），`multiagent.reuse_workflows` 控制已绑定 Workflow ID 及固定版本的
-复用权限，两个开关相互独立。实际执行由 Agent 的 Workflow 工具发起。更新 Agent 时需
-完整发送要保留的嵌套配置，并在新 Session 中使用返回的 Agent 版本。
+复用权限，两个开关相互独立。实际执行由 Agent 的 Workflow 工具发起。更新 Agent 并传入
+`multiagent` 时，需完整发送要保留的 `agents`、`workflows` 与 `reuse_workflows` 配置
+（传入空 `agents` 列表会清空现有子代理编队），并在新 Session 中使用返回的 Agent 版本。
+
+`multiagent.advisor` 采用三态更新语义：不设置 `advisor` 且 `clearAdvisor=false` 时
+保留现有 Advisor 配置；通过 `Configs.AdvisorConfig.enabled("<model_id>")` 设置 `advisor`
+可启用或替换；设置 `clearAdvisor=true`（不可同时设置 `advisor`）会显式发送
+`"advisor": null` 以清空配置。
 
 示例需要 `DASHSCOPE_API_KEY` 和已配置的工作空间，例如 `DASHSCOPE_WORKSPACE`。
 示例覆盖七个管理操作、显式空值和 Agent 绑定，并在 `finally` 中归档专用 Agent 与 Workflow。

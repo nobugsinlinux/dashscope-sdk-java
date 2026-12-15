@@ -150,8 +150,16 @@ On Agent creation or update, `multiagent.workflows` controls inline creation
 (`inline_agents` and `predefined_agents`), while `multiagent.reuse_workflows`
 controls reuse of the bound Workflow IDs and fixed versions. The two permission
 switches are independent. Agent Workflow tools initiate execution; the management
-resource does not run Workflows. Send the complete nested configuration you intend
-to retain on Agent update, and use the returned Agent version for new Sessions.
+resource does not run Workflows. When updating an Agent with `multiagent`, send
+the complete `agents`, `workflows`, and `reuse_workflows` fields you intend to
+retain (passing an empty `agents` list clears the sub-agent roster), and use the
+returned Agent version for new Sessions.
+
+For `multiagent.advisor`, updates follow three-state semantics: leave `advisor`
+unset and `clearAdvisor=false` to preserve the existing Advisor configuration,
+set `advisor` via `Configs.AdvisorConfig.enabled("<model_id>")` to enable or
+replace it, or set `clearAdvisor=true` (without setting `advisor`) to emit
+`"advisor": null` and clear it.
 
 The example requires `DASHSCOPE_API_KEY` and a configured workspace, for example
 `DASHSCOPE_WORKSPACE`. It demonstrates all seven operations, explicit nulls and
